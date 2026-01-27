@@ -1,0 +1,74 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\input{preamble}
+
+%================= THÔNG TIN LUẬN VĂN – SỬA THEO CỦA BẠN =================%
+\newcommand{\university}{TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP TP. HỒ CHÍ MINH}
+\newcommand{\faculty}{KHOA CÔNG NGHỆ ĐỘNG LỰC}
+\newcommand{\program}{KHOÁ LUẬN TỐT NGHIỆP}
+\newcommand{\thesistitle}{TIÊU ĐỀ KHOÁ LUẬN TỐT NGHIỆP}
+\newcommand{\authorname}{HỌ VÀ TÊN SINH VIÊN}
+\newcommand{\studentid}{MSSV: 123456789}
+\newcommand{\supervisor}{TS. HỌ VÀ TÊN GV HƯỚNG DẪN}
+\newcommand{\major}{NGÀNH/CHUYÊN NGÀNH: ...}
+\newcommand{\city}{TP. HỒ CHÍ MINH}
+\newcommand{\yearsubmit}{2026}
+
+\begin{document}
+
+%================= PHẦN ĐẦU – KHÔNG ĐÁNH SỐ TRANG =================%
+\pagenumbering{gobble}
+
+\input{frontmatter/cover}        % Trang bìa ngoài (không số trang, không header/footer)
+\input{frontmatter/innercover}   % Trang bìa trong (không số trang)
+
+% Các phiếu giao đề tài, nhận xét, xác nhận chỉnh sửa... nếu muốn đưa vào LaTeX
+% có thể tạo thêm file trong frontmatter/ và \input{} tương ứng.
+% Theo hướng dẫn, các trang này cũng không header/footer và có thể không đánh số.
+
+%================= PHẦN ĐẦU – ĐÁNH SỐ LA MÃ NHỎ =================%
+\cleardoublepage
+\pagenumbering{roman}
+\setcounter{page}{1}
+\pagestyle{frontpagestyle} % style riêng cho phần đầu theo hướng dẫn
+
+\input{frontmatter/thanks}          % LỜI CẢM ƠN
+\input{frontmatter/commitment}      % LỜI CAM KẾT
+\input{frontmatter/toc}             % MỤC LỤC
+\input{frontmatter/listoffigures}   % DANH MỤC HÌNH
+\input{frontmatter/listoftables}    % DANH MỤC BẢNG
+\input{frontmatter/abbreviations}   % DANH MỤC CÁC TỪ VIẾT TẮT
+\input{frontmatter/abstract_vi_en}  % TÓM TẮT & ABSTRACT
+
+%================= PHẦN NỘI DUNG – ĐÁNH SỐ Ả RẬP =================%
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{mainpagestyle}  % style header/footer cho nội dung chính
+
+\input{chapters/chapter1}
+\input{chapters/chapter2}
+\input{chapters/chapter3}
+\input{chapters/conclusion}
+
+%================= TÀI LIỆU THAM KHẢO =================%
+\cleardoublepage
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\chapter*{TÀI LIỆU THAM KHẢO}
+% Định dạng danh mục tài liệu tham khảo theo hướng dẫn:
+% Sách:  Tên tác giả. Tên Sách. Nhà xuất bản. (Năm xuất bản).
+% Bài báo: Tên tác giả. Tên bài báo. Tên tạp chí, (Năm), Số, Trang đầu–Trang cuối.
+% Luận văn: Tên tác giả. Tên luận văn. Cấp học, Tên trường (Năm).
+%
+% Nếu dùng BibTeX, có thể chỉnh style hoặc ghi tay theo format trên.
+\bibliographystyle{plain} % dùng tạm, nhưng định dạng chuỗi hiển thị bạn nên chỉnh để giống mẫu
+\bibliography{references}
+
+%================= PHỤ LỤC =================%
+\appendix
+\cleardoublepage
+\addcontentsline{toc}{chapter}{PHỤ LỤC}
+\chapter*{PHỤ LỤC}
+\input{appendix/appendixA}
+
+\end{document}

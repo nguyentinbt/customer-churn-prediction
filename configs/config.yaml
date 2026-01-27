@@ -1,0 +1,35 @@
+project:
+  name: "ml-project-demo"
+  random_seed: 42
+
+data:
+  raw_path: "data/raw/data.csv"
+  processed_path: "data/processed/train.csv"
+  target_column: "target"
+
+preprocessing:
+  test_size: 0.2
+  shuffle: true
+  scaling: "standard"  # standard / minmax / none
+
+model:
+  type: "RandomForestClassifier"
+  params:
+    n_estimators: 200
+    max_depth: 10
+    n_jobs: -1
+    random_state: 42
+
+training:
+  cross_validation:
+    enabled: true
+    folds: 5
+  metrics:
+    - "accuracy"
+    - "f1"
+
+paths:
+  model_dir: "models"
+  model_file: "models/model.joblib"
+  scaler_file: "models/scaler.joblib"
+  logs_dir: "logs"

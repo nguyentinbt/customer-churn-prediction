@@ -1,0 +1,132 @@
+%================= ENCODING & COMPILER =================%
+% Khuyến nghị dùng XeLaTeX
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+
+%================= KHỔ GIẤY, LỀ =================%
+\usepackage[a4paper]{geometry}
+\geometry{
+  left=3cm,
+  right=2cm,
+  top=2.5cm,
+  bottom=2.5cm
+}
+
+%================= FONT & CỠ CHỮ =================%
+\setmainfont{Times New Roman}
+
+% Mặc định report dùng 12pt, ta tăng nội dung thực lên gần 13pt
+% bằng cách dùng \fontsize trong môi trường document nếu muốn rất sát.
+% Tuy nhiên, để thuận tiện, ta để class 12pt và coi đây là gần 13pt theo Word.
+% Nếu bạn thật sự cần 13pt tuyệt đối, có thể dùng:
+% \renewcommand\normalsize{\fontsize{13pt}{19.5pt}\selectfont}
+
+% \renewcommand\normalsize{%
+%   \fontsize{13pt}{19.5pt}\selectfont
+% }
+
+%================= GIÃN DÒNG =================%
+\usepackage{setspace}
+\onehalfspacing  % ~ 1.5 lines như hướng dẫn
+
+%================= HÌNH, BẢNG, TOÁN =================%
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{array}
+
+\usepackage{amsmath,amssymb}
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+
+% Cambria Math cho công thức (như hướng dẫn: Cambria Math, size 13)
+% \setmathfont{Cambria Math}
+
+% Định dạng caption theo hướng dẫn:
+% "Hình a.b. Nội dung" (dưới hình, nghiêng)
+% "Bảng a.b. Nội dung" (trên bảng, nghiêng)
+\captionsetup[figure]{
+  font={it,small},
+  labelsep=period,
+  name={Hình},
+  justification=centering
+}
+\captionsetup[table]{
+  font={it,small},
+  labelsep=period,
+  name={Bảng},
+  justification=centering,
+  position=above
+}
+
+%================= HEADER & FOOTER =================%
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+
+% Style cho phần đầu (La Mã): chỉ cần số trang, không header phức tạp
+\fancypagestyle{frontpagestyle}{
+  \fancyhf{}
+  \fancyfoot[C]{\fontsize{12pt}{14pt}\selectfont\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% Style cho phần nội dung chính:
+\fancypagestyle{mainpagestyle}{
+  \fancyhf{}
+  % Header: bên trái tên chương, bên phải tên khoa/trường hoặc đề tài
+  \fancyhead[L]{\fontsize{12pt}{14pt}\selectfont\MakeUppercase{\leftmark}}
+  \fancyhead[R]{\fontsize{12pt}{14pt}\selectfont \faculty}
+  % Footer: bên phải số trang
+  \fancyfoot[R]{\fontsize{12pt}{14pt}\selectfont\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+%================= TIÊU ĐỀ CHƯƠNG, MỤC =================%
+\usepackage{titlesec}
+
+% CHƯƠNG 1. TÊN CHƯƠNG (chữ hoa, in đậm, cỡ gần 13–14 pt)
+\titleformat{\chapter}[hang]
+  {\bfseries\large\centering}
+  {\MakeUppercase{CHƯƠNG \thechapter.}}{1em}{\MakeUppercase}
+
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+% 1.1. Tên mục (Level 2 – in đậm, cỡ 13)
+\titleformat{\section}[hang]
+  {\bfseries\normalsize}
+  {\thesection}{0.8em}{}
+
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+% 1.1.1. Tên tiểu mục (Level 3)
+\titleformat{\subsection}[hang]
+  {\normalsize}
+  {\thesubsection}{0.8em}{}
+
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+%================= ĐỊNH DẠNG ĐOẠN VĂN =================%
+\setlength{\parindent}{0.76cm} % First line 0.76 cm như bảng
+\setlength{\parskip}{3pt}      % Before ~3pt, After ~0 (xấp xỉ trong LaTeX)
+
+% Căn lề Justified mặc định
+\raggedbottom
+
+%================= DANH SÁCH =================%
+\usepackage{enumitem}
+\setlist{noitemsep,topsep=4pt}
+
+%================= HYPERLINK =================%
+\usepackage[hidelinks]{hyperref}
+
+%================= LỆNH TIỆN ÍCH =================%
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
