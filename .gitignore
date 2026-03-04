@@ -205,3 +205,38 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# --- Python & AI ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+.env
+
+# Machine Learning Large Files (Don't upload 1GB weights!)
+*.pth
+*.h5
+*.weights
+*.onnx
+/data/raw/
+/data/processed/
+
+# --- LaTeX (Academic Writing) ---
+*.aux
+*.fdb_latexmk
+*.fls
+*.gz
+*.log
+*.toc
+*.synctex.gz
+*.pdf
+*.blg
+*.bbl
+*.out
+*.lof
+*.lot
+
+# --- macOS (Since you use a Mac) ---
+.DS_Store
